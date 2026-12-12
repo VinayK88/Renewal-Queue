@@ -1,6 +1,52 @@
 # Renewal Queue
 
-Group certificate deployments into renewal tickets and estimate affected services.
+Plan certificate starts against expiry dates and owner workload.
+
+![Weekly plan by owner and sensitivity across five settings](scenario.svg)
+
+[Dashboard build and tests](https://github.com/VinayK88/Renewal-Queue/actions/workflows/tests.yml) · [Analysis](studio.py) · [Scenario tests](test_studio.py) · [CSV format](sample.csv)
+
+## Where does additional renewal capacity stop helping?
+
+For 180 certificates covering 448 deployments, moving from two to three starts per owner per week cuts missed expiry dates from **90 to 15**. At four starts, 14 remain. Six produces the same count.
+
+These results come from a seeded synthetic dataset as of December 1, 2026 at noon UTC. The model runs locally with Python 3.11+ and the standard library.
+
+## Explore the scenarios
+
+```sh
+git clone https://github.com/VinayK88/Renewal-Queue.git
+cd Renewal-Queue
+python3 studio.py > dashboard.html
+```
+
+Open **dashboard.html** in a browser. Select a setting under **Tickets per owner**, filter the table by status, then select **Inspect** for the evidence. Export filtered JSON includes all matching pages. The chart and headline numbers always describe the full scenario.
+
+You can also download **Renewal-Queue-demo** from a successful GitHub Actions run while the artifact is available. Extract the archive before opening the dashboard.
+
+### Method and assumptions
+
+Consolidate deployments into a certificate ticket using the longest lead time. Within each owner, sort tickets by deadline, expiry and identifier. Assign weekly start slots beginning at the cutoff. A start exactly at expiry misses it. Already expired inventory stays in the workload. This is a deterministic scheduling heuristic with no guarantee of optimality.
+
+Up to seven owners. One slot is one planned start. This assumes early renewals are allowed and ignores completion time and holidays.
+
+### Reproduce or replace the dataset
+
+```sh
+python3 studio.py --format csv > demo.csv
+python3 studio.py demo.csv --as-of 2026-12-01T12:00:00Z > replay.html
+python3 studio.py --format json > scenarios.json
+python3 figure.py > scenario.svg
+python3 -m unittest discover -v
+```
+
+For a local export, substitute its filename and actual cutoff. The dashboard embeds evidence for all five settings, even when filters hide rows. Keep real reports private. For large inputs, start with a bounded cohort because the browser loads all scenarios into memory.
+
+---
+
+## Single-snapshot CLI
+
+The smaller [sample.csv](sample.csv) below is a separate worked example for checking individual decisions by hand.
 
 ![Distinct services by renewal owner. Synthetic data from the included CSV.](preview.svg)
 
@@ -22,11 +68,9 @@ flowchart TD
 
 The earliest deployment deadline sets the renewal date for the entire certificate.
 
-## Run it locally
+### Run the snapshot report
 
 ```sh
-git clone https://github.com/VinayK88/Renewal-Queue.git
-cd Renewal-Queue
 python3 renewal_queue.py --format html > report.html
 ```
 
@@ -58,7 +102,7 @@ python3 renewal_queue.py /path/to/export.csv --as-of 2026-12-01T12:00:00Z --fail
 
 Keep real exports and reports private. HTML contains the evidence even when a row is filtered out. The tool only reads supplied records. Verify findings with the responsible team before acting.
 
-## Reproduce the visual
+### Reproduce the snapshot visual
 
 ```sh
 python3 -m unittest discover -v
