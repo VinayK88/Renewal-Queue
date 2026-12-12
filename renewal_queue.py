@@ -1,6 +1,7 @@
 """Group certificate deployments into renewal tickets and estimate affected services."""
 
 import argparse
+import visuals
 import csv
 import json
 from datetime import datetime, timedelta, timezone
@@ -73,20 +74,49 @@ def analyze(rows, now):
     return dict(certificates=len(certs), findings=findings)
 
 
+def enrich(rows, now, result):
+    """Attach triage evidence and return metrics, bar values and chart scale."""
+    findings = result["findings"]
+    owners = {}
+    services = set()
+    for item in findings:
+        queue = owners.setdefault(item["owner"], dict(tickets=[], services=set()))
+        queue["tickets"].append(item["certificate"])
+        queue["services"].update(item["services"])
+        services.update(item["services"])
+        item["hours_to_expiry"] = round(
+            (instant(item["expires"]) - now).total_seconds() / 3600, 2)
+        item["decision"] = "Verify replacement now" if item["expired"] else "Start renewal"
+    for queue in owners.values():
+        queue["services"] = sorted(queue["services"])
+    result["owner_queues"] = owners
+    return ([("Certificates", result["certificates"]), ("Services affected", len(services)),
+             ("Expired", sum(x["expired"] for x in findings))],
+            [(k, len(v["services"])) for k, v in owners.items()], len(services))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("csv", type=Path, nargs="?")
     parser.add_argument("--as-of", type=instant, help="ISO 8601 timestamp with offset")
     parser.add_argument("--fail-on-findings", action="store_true")
+    parser.add_argument("--format", choices=["json", "svg", "html"], default="json")
     args = parser.parse_args()
     if args.csv and not args.as_of:
         parser.error("specify --as-of for your own export")
     try:
         rows = load(args.csv or Path(__file__).with_name("sample.csv"))
-        result = analyze(rows, args.as_of or instant("2026-12-01T12:00:00Z"))
+        cutoff = args.as_of or instant("2026-12-01T12:00:00Z")
+        result = analyze(rows, cutoff)
+        result["as_of"] = cutoff.isoformat()
+        view = enrich(rows, cutoff, result)
     except (OSError, ValueError, OverflowError, csv.Error) as exc:
         parser.error(str(exc))
-    print(json.dumps(result, indent=2))
+    if args.format == "json":
+        print(json.dumps(result, indent=2))
+    else:
+        graphic = visuals.svg(view, cutoff, not args.csv)
+        print(graphic if args.format == "svg" else visuals.html(result, graphic))
     return int(args.fail_on_findings and bool(result["findings"]))
 
 
