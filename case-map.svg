@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 336" width="1100" height="336" role="img" aria-labelledby="heading description">
+<title id="heading">Two renewals compete for one start</title><desc id="description">Prioritizing sales reduces weighted exposure but delays reporting. Two starts let both finish before expiry.</desc>
+<g font-family="DejaVu Sans, Arial, sans-serif">
+<rect x="0" y="0" width="1100" height="336" rx="20" fill="#f3f7fc"/>
+<rect x="0" y="0" width="1100" height="80" rx="20" fill="#10223c"/>
+<rect x="0" y="56" width="1100" height="24" rx="0" fill="#10223c"/>
+<text x="30" y="50" font-weight="700" font-size="27" fill="#ffffff" text-anchor="start">Two renewals compete for one start</text>
+<text x="1070" y="48" font-weight="600" font-size="18" fill="#c5d6ec" text-anchor="end">FICTIONAL CASE   /   DECEMBER</text>
+<text x="30" y="118" font-weight="700" font-size="16" fill="#465f78" text-anchor="start">SCHEDULE</text>
+<text x="354" y="118" font-weight="700" font-size="16" fill="#465f78" text-anchor="start">REPORTING</text>
+<text x="602" y="118" font-weight="700" font-size="16" fill="#465f78" text-anchor="start">SALES</text>
+<text x="837" y="118" font-weight="700" font-size="16" fill="#465f78" text-anchor="start">WEIGHTED DAYS</text>
+<text x="30" y="163" font-weight="700" font-size="20" fill="#10223c" text-anchor="start">Earliest deadline</text>
+<rect x="354" y="134" width="202" height="44" rx="9" fill="#ffffff"/>
+<text x="455.0" y="163" font-weight="700" font-size="18" fill="#10223c" text-anchor="middle">Dec 3</text>
+<rect x="602" y="134" width="202" height="44" rx="9" fill="#ffeaed"/>
+<text x="703.0" y="163" font-weight="700" font-size="18" fill="#b6273a" text-anchor="middle">Dec 10  ·  late</text>
+<text x="840" y="163" font-weight="700" font-size="21" fill="#6940ad" text-anchor="start">40</text>
+<rect x="892" y="148" width="168" height="14" rx="9" fill="#d4dfec"/>
+<rect x="892" y="148" width="168.0" height="14" rx="9" fill="#6940ad"/>
+<text x="30" y="214" font-weight="700" font-size="20" fill="#10223c" text-anchor="start">Lowest exposure</text>
+<rect x="354" y="185" width="202" height="44" rx="9" fill="#ffeaed"/>
+<text x="455.0" y="214" font-weight="700" font-size="18" fill="#b6273a" text-anchor="middle">Dec 10  ·  late</text>
+<rect x="602" y="185" width="202" height="44" rx="9" fill="#ffffff"/>
+<text x="703.0" y="214" font-weight="700" font-size="18" fill="#10223c" text-anchor="middle">Dec 3</text>
+<text x="840" y="214" font-weight="700" font-size="21" fill="#6940ad" text-anchor="start">6</text>
+<rect x="892" y="199" width="168" height="14" rx="9" fill="#d4dfec"/>
+<rect x="892" y="199" width="25.200000000000003" height="14" rx="9" fill="#6940ad"/>
+<text x="30" y="265" font-weight="700" font-size="20" fill="#10223c" text-anchor="start">Add a second slot</text>
+<rect x="354" y="236" width="202" height="44" rx="9" fill="#ffffff"/>
+<text x="455.0" y="265" font-weight="700" font-size="18" fill="#10223c" text-anchor="middle">Dec 3</text>
+<rect x="602" y="236" width="202" height="44" rx="9" fill="#ffffff"/>
+<text x="703.0" y="265" font-weight="700" font-size="18" fill="#10223c" text-anchor="middle">Dec 3</text>
+<text x="840" y="265" font-weight="700" font-size="21" fill="#6940ad" text-anchor="start">0</text>
+<rect x="892" y="250" width="168" height="14" rx="9" fill="#d4dfec"/>
+<text x="30" y="312" font-weight="500" font-size="19" fill="#465f78" text-anchor="start">Reporting expires Dec 4. Sales expires Dec 6 and covers booking and payment.</text>
+</g></svg>
