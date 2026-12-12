@@ -1,10 +1,10 @@
 # Renewal Queue
 
-[![Python checks](https://github.com/VinayK88/Renewal-Queue/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/VinayK88/Renewal-Queue/actions/workflows/tests.yml) &nbsp; **Python 3.11+** · Standard library · Offline · Read-only
+[![Python checks](https://github.com/VinayK88/Renewal-Queue/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/VinayK88/Renewal-Queue/actions/workflows/tests.yml) &nbsp; **Python 3.11+** · Offline CLI · Optional FastAPI service
 
 Schedule certificate renewals across teams, compare deadlines with service impact and identify when extra capacity is worth requesting.
 
-[Quick start](#quick-start) · [Dashboard](#interactive-dashboard) · [Benchmark](#synthetic-benchmark) · [Your data](#use-your-own-data) · [Reference](#technical-reference)
+[Quick start](#quick-start) · [Dashboard](#interactive-dashboard) · [Benchmark](#synthetic-benchmark) · [Your data](#use-your-own-data) · [API + ML](#api-and-forecasting) · [Reference](#technical-reference)
 
 ![Sales first cuts weighted exposure from 40 days to six. Two weekly starts allow both renewals to finish before expiry.](case-map.svg)
 
@@ -79,6 +79,24 @@ python3 benchmark.py experiment.json --format html > evaluation.html
 Edit `experiment.json` to change the data or assumptions, then rerun the last two commands. Open `evaluation.html` to filter the evidence.
 
 </details>
+
+## API and forecasting
+
+[![Service verification](https://github.com/VinayK88/Renewal-Queue/actions/workflows/service.yml/badge.svg?branch=main)](https://github.com/VinayK88/Renewal-Queue/actions/workflows/service.yml) · [Run with Docker](OPERATIONS.md) · [Example request](example.json) · [Model card](MODEL.md)
+
+**Will a newly queued renewal finish after expiry?** The optional forecasting experiment ranks cases for review. The operational analysis still uses the explicit rules and assumptions described above.
+
+| Synthetic time split | Result |
+| --- | ---: |
+| Training rows available before cutoff | 420 |
+| Held-out records | 120 |
+| Constant baseline Brier score | 0.2998 |
+| Logistic model Brier score | 0.2061 |
+| Positive outcomes among the top 24 | 20 |
+
+Lower Brier scores indicate smaller squared probability errors. The simulation generates outcomes from the input features. These results test the evaluation pipeline and cannot establish performance on real records.
+
+The local service accepts **AWS Certificate Manager inventory joined to service ownership** in a prepared JSON format. It returns the case evidence and keeps aggregate history in PostgreSQL or SQLite. It requires no access to a live vendor account.
 
 ## Use your own data
 

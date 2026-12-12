@@ -1,0 +1,62 @@
+{
+  "target": "Will a newly queued renewal finish after expiry?",
+  "cutoff": "2025-04-25",
+  "trained": 420,
+  "excluded": 60,
+  "tested": 120,
+  "base_brier": 0.2998,
+  "model_brier": 0.2061,
+  "test_rate": 0.4833,
+  "review_budget": 24,
+  "positives_found": 20,
+  "precision": 0.8333,
+  "calibration": [
+    {
+      "count": 51,
+      "predicted": 0.0952,
+      "observed": 0.2157
+    },
+    {
+      "count": 24,
+      "predicted": 0.2868,
+      "observed": 0.4583
+    },
+    {
+      "count": 22,
+      "predicted": 0.4897,
+      "observed": 0.7273
+    },
+    {
+      "count": 20,
+      "predicted": 0.6808,
+      "observed": 0.9
+    },
+    {
+      "count": 3,
+      "predicted": 0.8699,
+      "observed": 0.6667
+    }
+  ],
+  "model": {
+    "mean": [
+      31.766666666666666,
+      20.604761904761904,
+      6.366666666666666,
+      14.869047619047619
+    ],
+    "scale": [
+      17.70130028404783,
+      11.517315171203506,
+      3.5421050148898656,
+      8.683563787141283
+    ],
+    "weights": [
+      -1.4357820546677085,
+      -1.270647031303621,
+      0.49999489912340567,
+      0.11247294663726796,
+      0.5283541758069867
+    ],
+    "prevalence": 0.25952380952380955
+  }
+}
