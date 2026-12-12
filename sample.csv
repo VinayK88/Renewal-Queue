@@ -1,0 +1,5 @@
+certificate,service,owner,expires,lead_days
+cert-a,checkout,payments,2026-12-08T12:00Z,7
+cert-a,refunds,payments,2026-12-08T12:00Z,14
+cert-b,portal,web,2026-12-01T12:00Z,10
+cert-c,stats,data,2027-03-01T12:00Z,30
