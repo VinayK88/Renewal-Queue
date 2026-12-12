@@ -1,0 +1,10 @@
+{
+  "as_of": "2026-12-01T12:00:00Z",
+  "weekly_capacity": 1,
+  "completion_days": 2,
+  "weights": {
+    "reporting": 1,
+    "booking": 6,
+    "payment": 4
+  }
+}

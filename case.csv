@@ -1,0 +1,4 @@
+certificate,service,owner,expires,lead_days
+TLS-report,reporting,platform,2026-12-04T12:00Z,7
+TLS-sales,booking,platform,2026-12-06T12:00Z,7
+TLS-sales,payment,platform,2026-12-06T12:00Z,7

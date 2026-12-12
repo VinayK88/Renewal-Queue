@@ -6,6 +6,38 @@ Plan certificate starts against expiry dates and owner workload.
 
 [Dashboard build and tests](https://github.com/VinayK88/Renewal-Queue/actions/workflows/tests.yml) · [Analysis](studio.py) · [Scenario tests](test_studio.py) · [CSV format](sample.csv)
 
+## Field example · Competing certificate renewals
+
+One platform team has a single renewal start this week. Should it prioritize an internal reporting certificate or a shared booking and payment certificate?
+
+Earliest deadline first leaves booking and payment exposed for four days each, totaling **40 weighted deployment-days**. Starting TLS-sales first reduces that to six but leaves reporting six days late. Both orders miss a deadline.
+
+**Operational decision**  
+The certificate owner requests an extra start this week. With capacity of two, both finish December 3 before expiry. Confirm installation and validation on all three services. Treat the weighted schedule as escalation evidence, not approval for downtime.
+
+**Try the fictional airline case**
+
+```sh
+python3 case_study.py --html > case-report.html
+```
+
+[Input CSV](case.csv) · [Policy and cutoff](case.json) · [Expected evidence](case-result.json) · [Decision test](test_case.py)
+
+<details>
+<summary>Using an operational export</summary>
+
+Export certificate IDs, UTC expiration dates, owners and deployment bindings from the certificate inventory. Use consistent IDs for a certificate shared across services. Obtain business impact weights from the service owners.
+
+Match the example headers and update the policy cutoff to the export time. Keep sensitive files outside this repository. Run locally with Python 3.11 or later.
+
+```sh
+python3 case_study.py --csv /path/to/export.csv --policy /path/to/policy.json > /path/to/result.json
+```
+
+The sample snapshot is December 1, 2026 at 12:00 UTC. This is a read-only exercise with fictional records. The script does not connect to enterprise systems or apply changes.
+
+</details>
+
 ## Optimal renewal scheduling under capacity limits
 
 At two weekly starts per owner, optimized scheduling cuts weighted exposure from **3,225 to 1,214 deployment-days**. That is **62.36% less**, while **25 tickets** incur more individual exposure.
