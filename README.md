@@ -6,6 +6,32 @@ Plan certificate starts against expiry dates and owner workload.
 
 [Dashboard build and tests](https://github.com/VinayK88/Renewal-Queue/actions/workflows/tests.yml) · [Analysis](studio.py) · [Scenario tests](test_studio.py) · [CSV format](sample.csv)
 
+## Optimal renewal scheduling under capacity limits
+
+At two weekly starts per owner, optimized scheduling cuts weighted exposure from **3,225 to 1,214 deployment-days**. That is **62.36% less**, while **25 tickets** incur more individual exposure.
+
+**Synthetic benchmark** · [Methods](analysis_engine.py) · [Results](metrics.json) · [Verification](test_benchmark.py)
+
+Compare earliest renewal deadline first with an exact Hungarian assignment of certificates to start slots per owner. Completion is three days after the start. The cost is future seconds past expiry multiplied by the sum of deployment weights. The demo uses weights of 1 and 10. Inspect negative savings to identify tickets the aggregate objective sacrifices. A dual bound check and exhaustive small-instance tests verify the assignment.
+
+Optimality applies only to the specified additive objective. There are no release windows, cross-owner constraints or hard deadlines. Weighted exposure is a planning proxy, not observed outage time.
+
+<details>
+<summary>Reproduce the comparison or test a different scenario</summary>
+
+Run from the repository root with Python 3.11 or newer.
+
+```sh
+python3 benchmark.py --format input > experiment.json
+python3 benchmark.py experiment.json > evidence.json
+python3 benchmark.py experiment.json --format html > evaluation.html
+python3 -m unittest discover -v
+```
+
+Edit the generated JSON to change assumptions or replace the example records. Open **evaluation.html** to filter the underlying evidence. The GitHub Actions demo archive includes both this report and the original interactive dashboard. Only synthetic inputs belong in public artifacts.
+
+</details>
+
 ## Where does additional renewal capacity stop helping?
 
 For 180 certificates covering 448 deployments, moving from two to three starts per owner per week cuts missed expiry dates from **90 to 15**. At four starts, 14 remain. Six produces the same count.
